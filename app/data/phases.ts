@@ -6,7 +6,7 @@ export const phases: Record<PhaseKey, Phase> = {
     subtitle: '企業 AI 工作力',
     label: 'INTERACTIVE LEARNING MAP',
     title: '探索您的 AI 學習階段',
-    description: '點選三張卡片，了解各階段如何協助企業把 AI 用進工作。',
+    description: '點選三個圓形，了解各階段如何協助企業把 AI 用進工作。',
     link: '查看學習地圖',
     url: '#map',
   },

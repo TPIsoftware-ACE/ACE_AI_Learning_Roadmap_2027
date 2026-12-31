@@ -59,17 +59,17 @@
 .phase-orbit.orbit-ready .node b{font-size:12px;padding:6px}.phase-orbit.orbit-ready .node small{font-size:10px}.phase-orbit.orbit-ready .central span{font-size:30px}.phase-orbit.orbit-ready[data-active]:not([data-active=overview]) .central span{font-size:17px}.phase-orbit.orbit-ready .central small{font-size:10px;line-height:1.3}.orbit-toolbar{bottom:0}.orbit-toolbar .hero-note{font-size:10px}.motion-toggle{min-height:40px;font-size:12px}}
 @media(max-width:360px){.phase-orbit.orbit-ready{min-height:285px}.phase-orbit.orbit-ready .central{width:80px;height:80px}.phase-orbit.orbit-ready .node{width:109px;padding:8px 6px;gap:4px;min-height:55px;font-size:12px}.phase-orbit.orbit-ready .node b{font-size:11px;padding:5px}.phase-orbit.orbit-ready .node small{font-size:9px}.phase-orbit.orbit-ready .central span{font-size:25px}.phase-orbit.orbit-ready[data-active]:not([data-active=overview]) .central span{font-size:15px}.phase-orbit.orbit-ready .central small{font-size:9px}}
 
-/* Keep the travelling cards clear of the central button at every width. */
-@media(min-width:951px) and (max-width:1250px){.phase-orbit.orbit-ready .central{width:112px;height:112px}.phase-orbit.orbit-ready .central span{font-size:38px}.phase-orbit.orbit-ready[data-active]:not([data-active=overview]) .central span{font-size:21px}.phase-orbit.orbit-ready .central small{font-size:12px}.phase-orbit.orbit-ready .node{min-width:0;width:140px;padding:11px 9px;gap:8px;font-size:15px}.phase-orbit.orbit-ready .node b{padding:7px;font-size:14px}}
-@media(min-width:701px) and (max-width:950px){.hero-grid{grid-template-columns:1fr;min-height:0;gap:36px}.hero-art{max-width:560px;margin:auto}}
-@media(max-width:400px){.phase-orbit.orbit-ready .central{width:80px;height:80px}.phase-orbit.orbit-ready .central span{font-size:25px}.phase-orbit.orbit-ready[data-active]:not([data-active=overview]) .central span{font-size:15px}.phase-orbit.orbit-ready .central small{font-size:9px}}
+/* Circular orbit nodes, sized to stay clear of the central button at every width. */
+.phase-orbit{container-type:inline-size;--node-size:108px;--center-size:140px;--start-y:119px}
+.phase-orbit.orbit-ready{min-height:430px}
+.phase-orbit.orbit-ready .central{width:var(--center-size);height:var(--center-size)}
+.phase-orbit.orbit-ready .node{width:var(--node-size);height:var(--node-size);min-width:0;min-height:0;max-width:none;padding:0;border-radius:50%;flex-direction:column;justify-content:center;gap:4px;text-align:center;font-size:16px;line-height:1.3}
+.phase-orbit.orbit-ready .node b{padding:1px 9px;border-radius:20px;font-size:12px;line-height:1.5}
+.phase-orbit.orbit-ready .node small{font-size:11px;margin-top:1px}
 /* Starting positions for the server-rendered page; useOrbitMotion takes over once mounted. */
-.phase-orbit{container-type:inline-size;--card-half:90px;--start-y:117px}
-.phase-orbit.orbit-ready .node{--start-x:min(50cqw - var(--card-half) - 5px,205px)}
+.phase-orbit.orbit-ready .node{--start-x:min(50cqw - var(--node-size) / 2 - 5px,205px)}
 .phase-orbit.orbit-ready .n1{--orbit-x:calc(var(--start-x) * -.5);--orbit-y:calc(var(--start-y) * -1)}
 .phase-orbit.orbit-ready .n2{--orbit-x:var(--start-x)}
 .phase-orbit.orbit-ready .n3{--orbit-x:calc(var(--start-x) * -.5);--orbit-y:var(--start-y)}
-@media(max-width:1250px){.phase-orbit{--card-half:70px;--start-y:121px}}
-@media(max-width:950px){.phase-orbit{--card-half:75px;--start-y:102px}}
-@media(max-width:700px){.phase-orbit{--card-half:60px;--start-y:84px}}
-@media(max-width:360px){.phase-orbit{--card-half:55px;--start-y:77px}}
+@media(min-width:701px) and (max-width:950px){.hero-grid{grid-template-columns:1fr;min-height:0;gap:36px}.hero-art{max-width:560px;margin:auto}}
+@media(max-width:700px){.phase-orbit{--node-size:84px;--center-size:88px;--start-y:85px}.phase-orbit.orbit-ready{min-height:330px}.phase-orbit.orbit-ready .node{font-size:13px;gap:2px}.phase-orbit.orbit-ready .node b{font-size:11px;padding:0 7px}.phase-orbit.orbit-ready .node small{font-size:10px;margin-top:0}.phase-orbit.orbit-ready .central span{font-size:28px}.phase-orbit.orbit-ready[data-active]:not([data-active=overview]) .central span{font-size:16px}.phase-orbit.orbit-ready .central small{font-size:9px}}

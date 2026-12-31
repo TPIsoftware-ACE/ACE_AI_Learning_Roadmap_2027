@@ -1,7 +1,7 @@
 const START_ANGLES = [-2 * Math.PI / 3, 0, 2 * Math.PI / 3]
 const PERIOD = 45000 // one gentle revolution in 45 seconds
 
-/** Moves upright cards around a responsive ellipse; they are translated, never rotated. */
+/** Moves upright nodes around a responsive ellipse; they are translated, never rotated. */
 export function useOrbitMotion(orbit: Ref<HTMLElement | null>, cards: Ref<HTMLElement[]>) {
   const paused = ref(false)
   let hovered = false
