@@ -3,7 +3,6 @@ const PERIOD = 45000 // one gentle revolution in 45 seconds
 
 /** Moves upright cards around a responsive ellipse; they are translated, never rotated. */
 export function useOrbitMotion(orbit: Ref<HTMLElement | null>, cards: Ref<HTMLElement[]>) {
-  const ready = ref(false)
   const paused = ref(false)
   let hovered = false
   let focused = false
@@ -81,12 +80,10 @@ export function useOrbitMotion(orbit: Ref<HTMLElement | null>, cards: Ref<HTMLEl
     if (event.matches) setPaused(true)
   }
 
-  onMounted(async () => {
+  onMounted(() => {
     reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
     reduced.addEventListener('change', onReducedChange)
     setPaused(reduced.matches)
-    ready.value = true
-    await nextTick()
     if (!orbit.value) return
     measure()
     resizeObserver = new ResizeObserver(measure)
@@ -106,5 +103,5 @@ export function useOrbitMotion(orbit: Ref<HTMLElement | null>, cards: Ref<HTMLEl
     reduced?.removeEventListener('change', onReducedChange)
   })
 
-  return { ready, paused, setPaused, setHovered, setFocused, toggle, reset }
+  return { paused, setPaused, setHovered, setFocused, toggle, reset }
 }

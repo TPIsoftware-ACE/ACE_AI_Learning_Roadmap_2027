@@ -14,7 +14,7 @@ const phase = computed(() => phases[active.value])
 const orbit = ref<HTMLElement | null>(null)
 const cards = ref<HTMLElement[]>([])
 const panel = ref<HTMLElement | null>(null)
-const { ready, paused, setPaused, setHovered, setFocused, toggle, reset } = useOrbitMotion(orbit, cards)
+const { paused, setPaused, setHovered, setFocused, toggle, reset } = useOrbitMotion(orbit, cards)
 const motionLabel = computed(() => paused.value ? '繼續旋轉' : '暫停旋轉')
 
 function select(key: PhaseKey) {
@@ -40,8 +40,7 @@ function showOverview() {
   <div class="hero-art" aria-label="互動式企業 AI 學習地圖">
     <div
       ref="orbit"
-      class="phase-orbit"
-      :class="{ 'orbit-ready': ready }"
+      class="phase-orbit orbit-ready"
       :data-active="active"
       :data-motion="paused ? 'paused' : 'running'"
       role="group"
