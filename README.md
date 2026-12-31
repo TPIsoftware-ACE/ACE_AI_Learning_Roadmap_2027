@@ -14,6 +14,10 @@ npm run typecheck  # 型別檢查
 
 ## 部署
 
+推送到 `main` 後，GitHub Actions 會自動部署到 GitHub Pages：<https://tpisoftware-ace.github.io/ACE_AI_Learning_Roadmap_2027/>。首次使用前，需由 repo 管理員在 Settings → Pages 將 Source 設為 GitHub Actions。
+
+部署到其他平台時，可自行建置：
+
 ```bash
 npm run generate   # 靜態網站，輸出至 .output/public
 npm run build      # Node.js 伺服器版本，輸出至 .output
