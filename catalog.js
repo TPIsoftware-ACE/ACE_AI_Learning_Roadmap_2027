@@ -1,0 +1,72 @@
+(()=>{
+'use strict';
+const el=id=>document.getElementById(id);
+const roleNames=['全員共通','經營管理','業務與行銷','專案與營運','行政與人資','財務與法務','資訊與研發','客服與服務'];
+const labels={core:'核心能力',role:'職能主題',enable:'導入培訓 / 陪跑'};
+/* Curriculum and role-based topic directions derived from the ACE course deck.
+   Examples are proposals for customization, not promises of fixed delivery. */
+const rows=[
+['B01','core','全員共通','ChatGPT 101｜AI 基礎應用','從會問問題到能完成日常任務，掌握安全使用與輸出檢核。','初學者、一般職場同仁','工作筆記整理與日常問答','任務拆解|提示架構|資料安全|格式控制|查核方法','建立可重複使用的提示範本|區分已知資訊與待查證內容|產出可人工核對的結構化摘要','提示範本與摘要檢核表'],
+['B02','core','全員共通','ChatGPT 102｜進階任務協作','將複雜任務拆解成多步流程，從單次對話走向持續協作。','已具 AI 基礎的同仁','例會紀錄轉為跨部門行動清單','任務拆解|多輪協作|資訊校正|成果格式|工作流程','設計多步任務提示|從資料整理決策、待辦與缺項|建立可複用的工作流程','多步協作流程與核對規則'],
+['B03','core','全員共通','Research｜市場研究與資訊洞察','從研究問題出發蒐集公開資料、交叉查證來源並形成洞察。','主管、業務、行銷、企劃','公開市場競品情報與決策議題整理','研究框架|資料蒐集|來源驗證|競品比較|洞察摘要','建立研究問題與資料範圍|比較不同來源的資訊|產出具備來源的研究摘要','研究摘要與資料來源清單'],
+['B04','core','全員共通','Analysis｜商業數據分析','解讀表格與報表、掌握趨勢、辨識異常並提出值得驗證的問題。','主管、財務、業務、營運','模擬營運指標月報與異常分析','資料整理|問題設定|趨勢分析|圖表敘事|人工查核','整理並查核資料欄位|從報表找出趨勢與異常|產出可查核的分析初稿','圖表、分析摘要及待核事項'],
+['B05','core','全員共通','Writing｜商務寫作與內容產製','根據對象與目的轉換資料，產出可編輯的商務文件及簡報內容。','所有需撰寫文件與簡報的同仁','同一份資料轉成主管摘要、客戶說明及團隊待辦','受眾釐清|內容架構|語氣調整|簡報敘事|品質檢查','依溝通目標選擇內容架構|產出有清楚重點的商務初稿|建立文件檢核方法','商務文件與可編輯簡報架構'],
+['R01','role','經營管理','AI 決策情報與策略研究','將市場訊號、公開產業資料及競品觀察整理成有來源的決策材料。','部門主管、策略企劃','定期市場簡報與策略議題彙整','議題定義|資料來源|趨勢整理|情境比較|決策摘要','界定研究問題|區分事實與推論|產出有來源的議題比較表','決策議題摘要'],
+['R02','role','經營管理','經營數據與管理報告','將模擬 KPI 轉為可查核的趨勢分析，找出需要進一步驗證的經營問題。','主管、營運分析人員','定期經營檢討與異常指標','資料盤點|指標比較|異常檢查|圖表表達|決策問題','檢核數據口徑|辨識異常及待查問題|產出管理報告初稿','經營分析初稿'],
+['R03','role','經營管理','高效會議決策與追蹤','把會議資料從文字紀錄轉成待辦與責任追蹤，減少資訊落差。','主管、幕僚','經營例會決策及跨部門追蹤','重點抽取|決策分類|責任釐清|時程標記|核對規則','整理會議決策及行動項目|標記尚未確認資訊|建立追蹤範本','決策追蹤表'],
+['R04','role','業務與行銷','客戶研究與拜訪準備','用公開資訊建立客戶背景、可能需求及訪談問題，避免將假設當事實。','業務、售前、行銷','首次客戶拜訪前的準備','資料蒐集|需求假設|競品整理|訪談設計|來源檢查','整理客戶公開背景|設定可驗證的需求假設|產出訪談問題清單','客戶拜訪準備單'],
+['R05','role','業務與行銷','AI 銷售提案與簡報製作','從客戶痛點建立提案架構，讓技術與業務價值更容易理解。','業務、售前、產品行銷','客戶需求轉為初步價值提案','痛點釐清|提案結構|價值描述|簡報架構|品質驗證','將需求整理為方案重點|撰寫客戶向提案|產出可編輯簡報架構','客戶提案初稿'],
+['R06','role','業務與行銷','品牌內容與多渠道溝通','用同一份品牌素材發展不同受眾的文案與資訊呈現，保留事實查核。','行銷、企劃、品牌人員','多渠道活動文案與產品說明','受眾分析|訊息定位|內容改寫|視覺規劃|品牌檢核','區分各渠道的訊息需求|撰寫多版本文案|建立品牌一致性檢核方法','品牌內容草稿'],
+['R07','role','業務與行銷','標案 RFP 與競爭資訊整理','以核准的樣本文檔整理需求矩陣與待確認問題，協助售前準備。','業務、售前、標案團隊','標案需求與提案回覆初稿','條件抽取|需求分類|差距分析|回覆架構|來源對照','從樣本 RFP 整理需求清單|辨識不明確或待確認事項|建立回覆矩陣初稿','需求與回覆矩陣'],
+['R08','role','專案與營運','專案會議與待辦追蹤','把逐字稿和進度資訊轉成決策、問題、責任人與下一步。','PM、營運、專案成員','專案週會與工作待辦','紀錄整理|議題分類|待辦抽取|格式統一|人工審核','整理議題與決策|識別負責人及日期缺項|產出可共用追蹤清單','會議追蹤範本'],
+['R09','role','專案與營運','AI 流程診斷與任務設計','從一個重複工作辨識 AI 可協助的位置，明確定義人工覆核及驗證方式。','部門主管、PM、營運','重複資料彙整及審查流程','痛點盤點|流程分解|輸入規格|覆核節點|成果驗證','畫出現有工作流程|辨識可試行的 AI 任務|定義結果查核方式','流程改善地圖'],
+['R10','role','專案與營運','AI 專案週報與管理回報','彙整多來源工作進度並依風險、里程碑及下一步整理回報。','PM、組織營運、主管','跨專案進度回報','資訊整合|狀態分類|風險整理|重點摘要|事實查核','從樣本辨識進度變化|區分已完成、進行中與阻塞|產出可更新的週報模板','週報與管理摘要'],
+['R11','role','行政與人資','企業知識庫與常見問答','從允許使用的制度樣本建立可溯源的問答，標示無法確認的內容。','HR、行政、知識管理窗口','員工手冊與制度問答','資料選擇|問題分類|答案整理|來源標記|未知處理','整理核准的文件樣本|建立常見問答與引用|識別需要人工補充的問題','附來源 FAQ 初稿'],
+['R12','role','行政與人資','AI 人才培訓規劃','運用 AI 整理職能需求，建立培訓目標、課程方向與學習檢查方式。','HR、L&D、主管','企業年度培訓規劃','職能盤點|需求整理|課程規劃|情境設計|學習驗證','整理各職能學習需求|規劃課程與對應產出|建立初步學習成效指標','部門學習地圖'],
+['R13','role','行政與人資','行政文件與標準作業','以核准的文件樣本練習內容整理、格式統一及待確認項目檢查。','行政、採購、內勤','公告、採購文件與行政 SOP','資料分類|文件摘要|格式設計|流程記錄|人工核對','將資訊整理為結構化文件|建立可重新使用的範本|識別錯漏與待核欄位','行政文件範本'],
+['R14','role','財務與法務','財務報表與費用分析','以模擬報表整理資料、比較數字與標記異常，保留財務核對。','財務、會計、內控','費用分析與定期財務摘要','口徑核對|數據整理|差異分析|異常標記|報告初稿','辨識資料差異|標記待確認金額|產出可查核費用摘要','費用待核對清單'],
+['R15','role','財務與法務','合約條款與文件差異比對','利用核准的示範文件標記條款差異與來源，供專業人員後續審閱。','法務、採購、合規','不同版本合約與條款整理','版本辨識|條款分類|差異標記|來源核對|審閱交接','定位文字差異與出處|整理待確認條款|產出專業審閱用摘要','差異摘要及來源'],
+['R16','role','財務與法務','稽核資料整理與管理回報','以示範紀錄建立檢查項目、例外清單與待補佐證資料。','稽核、合規、風險管理','內部自查與佐證整理','檢查框架|資料對照|例外分類|證據標記|報告呈現','整理檢核項目|區分已確認與待補證據|產出審閱用報告初稿','稽核檢查與待辦清單'],
+['R17','role','資訊與研發','AI 技術文件與知識整理','整理核准的規格與技術文件，將複雜資訊轉為易查核的知識內容。','IT、工程研發、SA','跨文件規格理解與新人培訓','規格整理|資訊分類|來源查證|文件架構|待核事項','辨識重要規格|彙整文件來源|產出可供團隊審閱的技術文件','技術文件初稿'],
+['R18','role','資訊與研發','AI 開發協作與測試規劃','用示範程式情境整理需求、文件及測試案例，建立人工審查習慣。','工程師、QA、SA','規格轉為測試案例及開發說明','需求拆解|案例規劃|邊界情境|文件整理|人工審查','整理測試需求|設計可驗證的測試案例|建立程式協作及審查規則','測試案例草稿'],
+['R19','role','資訊與研發','企業知識查詢與引用驗證','用核准樣本演練資料查詢、引用及知識回應正確性，不預設系統已完成整合。','IT、資訊治理、知識管理','內部知識檢索與答案查核','樣本盤點|查詢設計|來源引用|正誤核對|權限意識','建立查詢問題與預期答案|辨識引用缺漏|設計查核紀錄','知識查詢驗證範例'],
+['R20','role','客服與服務','AI 客服知識與回覆整理','依核准的服務資訊建立常見問題、個別回覆草稿與升級處理規則。','客服、服務管理、營運','常見問題及客服訊息整理','問句分類|知識整理|回覆草稿|風險識別|人工覆核','分類客服問題|產出一致的回覆草稿|辨識需要升級人工處理的問題','客服回覆及 FAQ 範本'],
+['R21','role','客服與服務','客戶回饋與服務洞察','以去識別化的範例整理意見主題、問題頻率與待改善項目。','客服、服務主管、營運','顧客意見與服務改善分析','資料清理|主題分類|趨勢比較|問題排序|查核方法','將回饋分群|辨識重複問題|整理可查核的改善清單','服務回饋主題報告'],
+['R22','role','全員共通','GPTs 進階應用｜打造專屬工作助手','從重複工作需求整理指示、參考資料及輸出要求，練習建立可測試的專屬助手。','已具 ChatGPT 基礎的職場同仁','常用文件或知識整理工作','工作盤點|角色指示|參考資料|測試問題|人工驗證','界定專屬助手的單一任務|設計指示及測試問題|驗證輸出是否符合任務要求','專屬助手規劃與測試清單'],
+['R23','role','全員共通','AI 互動工具｜從對話到 HTML 原型','以常見工作情境規劃簡易互動工具，練習從需求、介面到原型測試，區分示範與正式上線。','具 AI 使用經驗的職場同仁','把重複工作整理成簡易表單或資訊呈現','需求拆解|介面規劃|原型製作|測試情境|使用限制','整理一個工具的輸入與輸出需求|建立簡易互動原型|檢查原型是否符合情境需求','可驗證的互動工具原型'],
+['R24','role','全員共通','AI 連續任務｜從單一對話到工作協作','以跨步驟工作情境練習計畫、資料整理、內容產製與確認，讓 AI 參與可檢核的流程。','已具 AI 使用經驗的同仁','從核准資料到報告初稿的多步任務','任務拆解|工作規劃|資料整理|內容產製|行動核對','建立多步工作計畫|安排每階段輸出與人工核對|整理可交接的工作結果','多步 AI 任務流程'],
+['R25','role','全員共通','AI Agent 應用｜建立可持續協作的助手','以具體工作目標整理助手的任務、範圍與輸入，練習可重複的協作方式；功能依工作區方案與設定確認。','已具 AI 使用經驗的同仁','週報、資訊整理或例行追蹤','工作目標|任務邊界|輸入規則|結果檢核|例外處理','界定助手可協助的工作範圍|設計任務及驗證規則|辨識需要人工確認的例外','助手任務規劃與驗證紀錄'],
+['A03','enable','全員共通','TTT｜企業 AI 種子培訓','培養內部推廣種子，讓一線同仁的使用經驗透過教學與共用材料傳遞。','種子講師、Champion、部門推廣者','內部 AI 推廣與情境教學','種子角色|情境演練|案例挑選|教材整理|擴散機制','規劃種子推廣角色|設計情境教學範例|整理可共用教材','種子機制與教材初稿'],
+['A04','enable','資訊與研發','Admin｜企業管理者教育訓練','依企業工作區方案和治理需求，規劃管理者操作、權限設定與檢核教育。','IT、資安管理者、Workspace Admin','企業工作區會員、角色與設定檢核','角色管理|設定認識|權限檢核|使用紀錄|管理交接','辨識管理者責任與權限|依核准環境練習管理操作|建立設定與檢核紀錄','管理員檢核表與設定文件'],
+['OH','enable','全員共通','Office Hours｜AI 實務解惑','從學員既有工作問題出發，釐清操作觀念、使用方式與下一步。','已參與課程或使用 AI 的同仁','真實工作提問與操作卡關','需求釐清|觀念解答|問題示範|方法比較|下一步建議','清楚表達工作問題|判斷可能的 AI 應用方法|整理後續驗證事項','問題回顧與後續建議'],
+['COACH','enable','全員共通','AI 教練陪跑｜部門工作流程驗證','透過訪談、客製課程、Office Hours 與成效回顧，聚焦真實部門需求。','具明確工作痛點的部門','在核准的工作樣本上驗證可重複流程','部門訪談|用例盤點|客製實作|成果回顧|擴散評估','確認問題、樣本及成果驗證方式|設計可測試 AI 工作方法|整理結果與下一階段需求','依方案確認的用例與成效回顧']
+];
+const courses=rows.map(([id,type,role,title,description,audience,scenario,highlights,outcomes,output])=>({id,type,role,title,description,audience,scenario,highlights:highlights.split('|'),outcomes:outcomes.split('|'),output}));
+const byId=new Map(courses.map(c=>[c.id,c]));
+let chosen=[];let active=null;
+const storageKey='ace-selected-course-ids-v2';
+try {let cached=JSON.parse(sessionStorage.getItem(storageKey)||'[]'); if(Array.isArray(cached))chosen=[...new Set(cached.filter(x=>byId.has(x)))];}catch{}
+function save(){try{sessionStorage.setItem(storageKey,JSON.stringify(chosen))}catch{}}
+function create(tag,text,cls){const n=document.createElement(tag);if(text!==null&&text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
+function button(text,fn,cls='button secondary'){const b=create('button',text,cls);b.type='button';b.addEventListener('click',fn);return b}
+function switchSelection(id){if(chosen.includes(id))chosen=chosen.filter(x=>x!==id);else if(byId.has(id))chosen.push(id);save();renderCatalog();renderProposal();if(active)updateDialogButton()}
+function detail(c){const d=el('dialogContent');d.replaceChildren(create('h3','課程介紹'),create('p',c.description),create('p','適用對象：'+c.audience+'。示範情境：'+c.scenario+'。預期產出：'+c.output+'。實際內容依客戶情境確認。'),create('h3','課程亮點'));
+const hl=create('ul');const explain={
+'任務拆解':'將目標拆成可逐步驗證的小任務。','提示架構':'定義任務、背景、限制與預期輸出。','資料安全':'辨識不宜輸入的資料及企業使用規範。','格式控制':'要求欄位、表格或摘要格式，便於後續作業。','查核方法':'將模型產出與原始資訊逐項比對。','多輪協作':'分次執行、回饋與調整，保留中間產出。','資訊校正':'檢查前後內容是否一致，標示待釐清處。','成果格式':'建立清晰可交接的文件欄位。','工作流程':'整理操作順序、人工檢查與下一步。','研究框架':'釐清研究問題、資料範圍及限制。','資料蒐集':'以公開或核准資料建立研究基礎。','來源驗證':'比對日期、來源與原文，避免無依據的推論。','競品比較':'使用一致面向比較不同產品或市場。','洞察摘要':'將研究發現整理成有來源的觀察。','數據整理':'核對欄位、資料型態及計算基礎。','資料整理':'保留資料欄位與原始紀錄，辨識缺漏。','問題設定':'先定義需要回答的商業或工作問題。','趨勢分析':'從不同期間與分組比較，區分現象與推論。','圖表敘事':'用符合資料特性的圖表呈現觀察。','人工查核':'以原始資料和預期輸出驗證正確性。','受眾釐清':'依內容接收者與使用目的選擇重點。','內容架構':'建立標題、段落與訊息優先序。','語氣調整':'保留事實並調整對不同讀者的語氣。','簡報敘事':'將工作資訊整理為有邏輯的頁面內容。','品質檢查':'核對關鍵數字、事實及待確認事項。','痛點釐清':'界定客戶問題與可觀察的工作目標。','需求拆解':'拆解輸入、操作、限制與驗證方式。','來源核對':'保留原始來源並核實關鍵內容。','差異標記':'呈現兩個版本的差異及對應位置。','例外處理':'辨識缺資料、錯誤結果與應交由人工處理的情況。','成果驗證':'定義可核對的結果與人工覆核條件。','權限檢核':'依核准環境及管理政策檢查角色與權限。','角色管理':'釐清成員、管理者及擁有者的管理責任。','情境演練':'用貼近工作的示範情境練習。','問題示範':'依學員提出的問題示範較適合的處理方式。','結果檢核':'比較預期與實際產出並保留待修正內容。','部門訪談':'了解目前流程、使用者及工作痛點。','用例盤點':'以明確工作問題篩選可驗證的應用情境。','客製實作':'依核准樣本與需求設計操作示範和練習。','成果回顧':'整理驗證紀錄、待改善項目與下一步。','擴散評估':'確認做法是否適合擴展或需要技術團隊評估。'};
+const fallback=['針對「'+c.scenario+'」釐清必要資訊與工作目標。','依課程情境整理輸入條件及示範材料。','以核准範例練習對應方式並建立可重複做法。','對照需求檢查中間結果與待人工確認的資訊。','將學習應用於「'+c.output+'」的製作與回顧。'];
+c.highlights.forEach((h,i)=>{const li=create('li');li.append(create('b',h+'：'),document.createTextNode(explain[h]||fallback[i]));hl.append(li)});d.append(hl,create('h3','預期學習成效'));const ol=create('ul');c.outcomes.forEach(x=>ol.append(create('li',x)));d.append(ol,create('p','實際課程安排與服務規格依需求評估。','small-info'));
+el('dialogLabel').textContent=labels[c.type]+' · '+c.role;el('dialogTitle').textContent=c.title;active=c.id;updateDialogButton();el('courseDialog').showModal();}
+function updateDialogButton(){el('dialogAdd').textContent=chosen.includes(active)?'移除已選課程':'加入提案';el('dialogAdd').setAttribute('aria-pressed',String(chosen.includes(active)))}
+roleNames.forEach(r=>{const o=create('option',r);o.value=r;el('courseRole').append(o)});
+function filtered(){const q=el('courseSearch').value.trim().toLocaleLowerCase();const t=el('courseType').value,r=el('courseRole').value;return courses.filter(c=>(t==='all'||c.type===t)&&(r==='all'||c.role===r||(c.role==='全員共通'&&r!=='全員共通'))&&(!q||[c.title,c.description,c.role,c.scenario,c.output,c.audience,c.highlights.join(' '),c.id].join(' ').toLowerCase().includes(q)))}
+function renderCatalog(){const list=filtered();const grid=el('catalogGrid');grid.replaceChildren();el('courseCount').textContent='顯示 '+list.length+' / '+courses.length+' 項課程與服務';if(!list.length){grid.append(create('div','沒有符合條件的課程。請調整搜尋字詞或篩選。','empty-state'));return}
+for(const c of list){let card=create('article',null,'course-card');card.dataset.kind=c.type;const meta=create('div',null,'course-meta');meta.append(create('span',labels[c.type],'course-tag '+c.type),create('span',c.role,'course-tag'));card.append(meta,create('h3',c.title),create('p',c.description),create('p','預期產出：'+c.output,'course-output'));const buttons=create('div',null,'course-buttons');buttons.append(button('課程詳情',()=>detail(c)),button(chosen.includes(c.id)?'已選 · 移除':'加入提案',()=>switchSelection(c.id),'button '+(chosen.includes(c.id)?'is-selected':'')));card.append(buttons);grid.append(card)}}
+function renderProposal(){const count=chosen.length;['headerCount','catalogCount','selectedCount'].forEach(id=>el(id).textContent=String(count));const list=el('selectedList');list.replaceChildren();if(!count)list.append(create('div','尚未選擇課程。請從課程目錄加入符合客戶需求的主題。','empty-state'));chosen.forEach((id,i)=>{const c=byId.get(id);const item=create('div',null,'selected-item');const info=create('div');info.append(create('strong',(i+1)+'. '+c.title),create('span',labels[c.type]+'｜'+c.role));const controls=create('div',null,'reorder');const remove=button('移除',()=>switchSelection(id));remove.className='';remove.setAttribute('aria-label','移除 '+c.title);controls.append(remove);item.append(info,controls);list.append(item)});['copyProposal','downloadProposal','printProposal','resetProposal'].forEach(id=>el(id).disabled=!count);el('proposalFeedback').textContent=''}
+function proposalInfo(){return [['客戶／公司名稱',el('clientName').value.trim()||'待確認'],['預計培訓對象／人數',el('targetAudience').value.trim()||'待確認'],['核心目標',el('clientGoal').value.trim()||'待確認']]}
+function proposalText(){return 'TPIsoftware ACE｜企業 AI 培訓提案（初步規劃）\n\n'+proposalInfo().map(([k,v])=>k+'：'+v).join('\n')+'\n\n選課內容：'+chosen.length+' 項\n'+chosen.map((id,i)=>{const c=byId.get(id);return (i+1)+'. '+c.title+'\n適用對象：'+c.audience+'\n課程介紹：'+c.description+'\n預期學習成效：'+c.outcomes.join('；')+'\n預期產出：'+c.output}).join('\n\n')+'\n\n備註：本提案為初步規劃；職能主題為客製方向示例，實際課程範圍、時數、費用、授權與時程需另行確認。'}
+function download(){const url=URL.createObjectURL(new Blob(['\uFEFF'+proposalText()],{type:'text/plain;charset=utf-8'}));const a=create('a');a.href=url;a.download='ACE_企業培訓初步提案.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);el('proposalFeedback').textContent='已產生提案文字檔。'}
+function print(){const area=el('printArea');area.replaceChildren();const logo=create('div',null,'print-logo');const img=create('img');img.src='tpi-brand-color.png';img.alt='TPIsoftware';logo.append(img);area.append(logo,create('h1','ACE 企業 AI 培訓提案'),create('p','初步課程規劃｜共 '+chosen.length+' 項課程與服務'));proposalInfo().forEach(([k,v])=>area.append(create('p',k+'：'+v)));area.append(create('h2','課程組合'));chosen.forEach((id,i)=>{const c=byId.get(id);const article=create('article',null,'print-course');article.append(create('h3',(i+1)+'. '+c.title),create('p','適用對象：'+c.audience),create('p',c.description),create('p','預期學習成效：'+c.outcomes.join('；')),create('p','預期產出：'+c.output));area.append(article)});area.append(create('p','備註：實際課程範圍、時數、費用、授權及時程需另行確認；本文件非正式報價。','fine'));window.print()}
+['courseType','courseRole'].forEach(id=>el(id).addEventListener('change',renderCatalog));el('courseSearch').addEventListener('input',renderCatalog);el('clearFilters').addEventListener('click',()=>{el('courseSearch').value='';el('courseType').value='core';el('courseRole').value='all';renderCatalog()});
+el('closeDialog').addEventListener('click',()=>el('courseDialog').close());el('dialogBack').addEventListener('click',()=>el('courseDialog').close());el('courseDialog').addEventListener('close',()=>active=null);el('dialogAdd').addEventListener('click',()=>{if(active)switchSelection(active)});el('resetProposal').addEventListener('click',()=>{chosen=[];save();renderCatalog();renderProposal()});el('copyProposal').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(proposalText());el('proposalFeedback').textContent='已複製提案摘要。'}catch{el('proposalFeedback').textContent='無法直接複製，請下載文字檔。'}});el('downloadProposal').addEventListener('click',download);el('printProposal').addEventListener('click',print);
+renderCatalog();renderProposal();
+})();

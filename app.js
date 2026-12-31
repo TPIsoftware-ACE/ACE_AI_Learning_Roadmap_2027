@@ -1,0 +1,26 @@
+const skills=[
+{icon:'◈',name:'AI 基礎應用',en:'AI 101',desc:'掌握生成式 AI 的基本操作、提問框架與安全使用原則。用清楚的任務、背景與輸出格式取得可核對的初稿。',example:'從散落的工作筆記產出結構化摘要，標註待查證的資訊。',output:'日常任務的可重複提示範本與人工核對清單。'},
+{icon:'▣',name:'進階任務協作',en:'AI 102',desc:'把複雜任務拆成多步工作，再安排 AI 協助整理、草擬、比較及檢查，而非一次性問答。',example:'將一份例會逐字稿轉成決策紀錄、行動清單與進度追蹤欄位。',output:'多步任務流程與確認規則。'},
+{icon:'◎',name:'研究與洞察',en:'Research',desc:'建立研究問題、蒐集資料、交叉查證及引用來源的工作方法，區分事實、推論與未知。',example:'依指定的公開資料比較不同市場動態，整理管理者關注的觀察。',output:'含來源、重點與待確認事項的研究摘要。'},
+{icon:'▤',name:'數據與分析',en:'Analysis',desc:'運用 AI 協助整理表格、檢查數據、探索趨勢與提出決策問題，保留原始資料與驗證方式。',example:'使用模擬營運指標找出異常與可能原因，整理後續查核清單。',output:'可查核的圖表與管理分析報告初稿。'},
+{icon:'✎',name:'溝通與產製',en:'Writing',desc:'依不同對象調整內容、結構與語氣，從研究、數據、會議資訊生成有目的的簡報與文件。',example:'把同一份資料轉成主管摘要、客戶說明與團隊待辦。',output:'可編輯的溝通文件與品質檢核規則。'}
+];
+const roles=[
+{name:'經營管理',focus:'從資訊到決策，建立可查核的管理摘要。',cases:[['策略研究','公開市場資料、競品觀察及策略議題彙整','決策議題摘要'],['經營數據','從模擬營運數據辨識趨勢及待查核異常','經營分析初稿'],['會議決策','整理決策、待辦、負責人及時間','決策追蹤範本']]},
+{name:'業務與行銷',focus:'讓客戶理解價值，縮短從研究到內容初稿的準備時間。',cases:[['客戶研究','公開資訊整理與客戶情境需求假設','客戶訪談提綱'],['銷售提案','將需求轉成價值主張與提案架構','可編輯提案初稿'],['內容行銷','多受眾文案及視覺簡報規劃','品牌內容草稿']]},
+{name:'專案與營運',focus:'讓工作進度、例外與待辦能被團隊共同追蹤。',cases:[['專案會議','將紀錄轉成決策、問題及行動清單','會議追蹤範本'],['流程診斷','盤點高頻任務與人工確認節點','流程改善地圖'],['週報與回報','從多來源進度資料整理管理摘要','進度報告初稿']]},
+{name:'行政與人資',focus:'將重複性的文件作業整理為一致的方法。',cases:[['知識整理','以核准的員工手冊樣本整理常見問答','附來源 FAQ'],['培訓規劃','依職能彙整學習需求、課程與評估方式','學習地圖初稿'],['行政文件','建立文件草稿、分類與人工核對規則','共用文件範本']]},
+{name:'財務與法務',focus:'強化資訊整理與查核，而非讓 AI 取代專業判斷。',cases:[['費用資料','整理模擬報表與異常金額','待核對清單'],['條款比對','依核准的示範文件標記文字差異','差異摘要及來源'],['管理回報','將核對結果轉為結構化摘要','審閱用報告初稿']]},
+{name:'資訊與研發',focus:'從文件、知識到技術協作，建立安全且可驗證的 AI 工作方法。',cases:[['技術文件','彙整規格與待確認事項','技術文件初稿'],['知識查詢','對核准的樣本資料建立引用與查核方法','知識查詢示範'],['開發協作','以模擬程式情境整理測試需求與文件','測試案例草稿']]}
+];
+const plans={core:{title:'核心能力系列｜企業共通 AI 工作力',items:['AI 101 / 102：建立基礎與多步任務協作能力','Research / Analysis / Writing：練習研究、數據與內容產製','2 堂 Office Hours：針對實際工作困難交流與回顧']},role:{title:'職能主題課程｜從部門工作情境開始',items:['先確認一個高頻工作情境與目標產出','依部門需求客製課程及可帶回工作的範例','透過實作及人工核對建立共用方法']},coach:{title:'AI 教練陪跑｜用可驗證流程帶動擴散',items:['部門訪談：確認問題、樣本及成果驗證方式','客製實作、Office Hours：持續調整可測試方案','成果回顧：確認正確性、耗時與修正，評估下一步']},admin:{title:'企業導入與上線培訓｜依環境與需求規劃',items:['導入前：決策者訪談、基礎 PoC（依企業環境與範圍評估）','導入後：Train the Trainer 種子培訓、Admin 教育訓練','確認後續核心課程、職能主題及教練陪跑需求']}};
+const $=id=>document.getElementById(id);
+function skill(i){document.querySelectorAll('.skill').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));const s=skills[i];$('skillDetail').innerHTML='<div><p class="tag">'+s.en+'</p><h3>'+s.name+'</h3><p>'+s.desc+'</p></div><div class="output"><p class="tag">課程情境示例</p><p>'+s.example+'</p><p class="tag" style="margin-top:18px">學習產出</p><p>'+s.output+'</p></div>'}
+skills.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.className='skill';b.innerHTML='<i aria-hidden="true">'+s.icon+'</i><strong>'+s.name+'</strong><small>'+s.en+'</small>';b.addEventListener('click',()=>skill(i));$('skillTabs').append(b)});skill(0);
+function role(i){document.querySelectorAll('#roleTabs button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));const r=roles[i];$('roleDetail').innerHTML='<h3>'+r.name+'</h3><p>'+r.focus+'</p><div class="role-grid">'+r.cases.map(c=>'<article class="scenario"><h4>'+c[0]+'</h4><p>'+c[1]+'</p><b>產出：'+c[2]+'</b></article>').join('')+'</div>'; $('dept').value=String(i);recommend()}
+roles.forEach((r,i)=>{const b=document.createElement('button');b.type='button';b.textContent=r.name;b.addEventListener('click',()=>role(i));$('roleTabs').append(b);const o=document.createElement('option');o.value=i;o.textContent=r.name;$('dept').append(o)});
+let summary='';
+function recommend(){const r=roles[Number($('dept').value)||0],p=plans[$('goal').value],stage=$('stage').value;const extra=$('goal').value==='role'||$('goal').value==='coach'?'建議先討論「'+r.cases[0][0]+'」，產出「'+r.cases[0][2]+'」。':stage==='初步探索'?'建議由基礎能力與核准的樣本開始。':'依現有使用經驗及內部管理規範調整。';$('recTitle').textContent=p.title;$('recSummary').textContent=r.name+'｜'+stage+'。'+extra;$('recList').replaceChildren(...p.items.map(x=>{let li=document.createElement('li');li.textContent=x;return li}));$('feedback').textContent='';summary='ACE 企業 AI 學習路徑（初步建議）\n部門：'+r.name+'\n現況：'+stage+'\n方案：'+p.title+'\n'+extra+'\n'+p.items.map((x,i)=>(i+1)+'. '+x).join('\n')+'\n實際課程、服務範圍與費用依需求確認。'}
+role(0);$('pathForm').addEventListener('submit',e=>{e.preventDefault();recommend();$('feedback').textContent='已更新您的建議路徑。'});['dept','goal','stage'].forEach(id=>$(id).addEventListener('change',recommend));document.querySelectorAll('[data-plan]').forEach(b=>b.addEventListener('click',()=>{$('goal').value=b.dataset.plan;recommend();$('builder').scrollIntoView({behavior:'smooth'});$('goal').focus({preventScroll:true})}));
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(summary);$('feedback').textContent='已複製規劃摘要。'}catch(e){$('feedback').textContent='無法直接複製，請使用下載文字摘要。'}});
+$('download').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([summary],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='ACE_企業AI學習路徑.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('feedback').textContent='已產生文字摘要。'});
